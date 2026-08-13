@@ -1,0 +1,17 @@
+[project]
+name = "mymcp"
+version = "0.1.0"
+description = "A small MCP client and server demonstrating tools, resources, prompts, and Ollama tool calling"
+readme = "README.md"
+authors = [
+    { name = "Sudhanshu Iyer"}
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp[cli]>=2.0.0",
+    "ollama>=0.6.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
