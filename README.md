@@ -1,70 +1,81 @@
-## MCP Client & Server with Ollama
+# MCP Client & Server with Ollama
+
 A small Model Context Protocol (MCP) project demonstrating MCP tools, resources, prompts, LLM tool calling, and streaming.
 
 The client uses Ollama + Gemma 4 and communicates with the MCP server over stdio.
 
-Architecture
-                 ┌─────────────┐
-                 │   Gemma 4   │
-                 │   Ollama    │
-                 └──────┬──────┘
-                        │
-                 Tool calls / text
-                        │
-                 ┌──────▼──────┐
-                 │ MCP Client  │
-                 │   Python    │
-                 └──────┬──────┘
-                        │ stdio
-                 ┌──────▼──────┐
-                 │ MCP Server  │
-                 ├─────────────┤
-                 │ Tools       │
-                 │ Resources   │
-                 │ Prompts     │
-                 └─────────────┘
+## Architecture
+
+```mermaid
+graph TD
+    A[Gemma 4 <br> Ollama] -->|Tool calls / text| B[MCP Client <br> Python]
+    B -->|stdio| C[MCP Server]
+    
+    subgraph C [MCP Server]
+        D[Tools]
+        E[Resources]
+        F[Prompts]
+    end
+```
+
 ## Features
-Tools — get_note and search_notes
-Resources — notes://index and notes://{key}
-Prompts — reusable prompts for summarizing and comparing notes
-Tool calling — Gemma decides when an MCP tool is needed
-Agent loop — executes MCP tools and feeds results back to Gemma
-Streaming — streams Gemma's final responses to the terminal
-stdio transport — client automatically starts the MCP server
-Setup
 
-## Requirements:
+* **Tools** — `get_note` and `search_notes`
+* **Resources** — `notes://index` and `notes://{key}`
+* **Prompts** — reusable prompts for summarizing and comparing notes
+* **Tool calling** — Gemma decides when an MCP tool is needed
+* **Agent loop** — executes MCP tools and feeds results back to Gemma
+* **Streaming** — streams Gemma's final responses to the terminal
+* **stdio transport** — client automatically starts the MCP server
 
-Python 3.12+
-uv
-Ollama
-Gemma 4
+## Setup
 
-### Install dependencies:
+### Requirements
 
+* Python 3.12+
+* uv
+* Ollama
+* Gemma 4
+
+### Install dependencies
+
+```bash
 uv sync
+```
 
-### Pull the model:
+### Pull the model
 
+```bash
 ollama pull gemma4
+```
 
-### Run:
+### Run
 
+```bash
 uv run mcp_client.py
-Example
-Query: Search my notes for MCP architecture
+```
 
+## Example
+
+**Query:** Search my notes for MCP architecture
+
+```text
 [tool call] search_notes({'keyword': 'MCP architecture'})
+```
 
-Assistant: ...
+**Assistant:** ...
 
 Resources can also be accessed directly:
 
-Query: /index
+**Query:** `/index`
 
+```json
 ["sampling", "resources", "architecture", "prompts", "tools"]
+```
 
 ## Project Structure
+
+```text
 .
 ├── mcp_client.py
 ├── mcp_server.py
@@ -74,6 +85,7 @@ Query: /index
 ├── uv.lock
 ├── README.md
 └── .gitignore
+```
 
 ## Purpose
 
